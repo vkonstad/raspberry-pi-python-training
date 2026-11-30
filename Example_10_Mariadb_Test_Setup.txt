@@ -20,7 +20,7 @@ sudo docker logs mariadb
 sudo apt install python3-pymysql
 
 # 5. Run the script (db_config.py must be in the same folder)
-python3 "Example 10 - MySQL.py"
+python3 Example_10_MySQL.py
 
 # Useful commands
 sudo docker stop mariadb     # stop the database

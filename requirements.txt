@@ -10,3 +10,4 @@ cryptography    # needed by pymysql for MySQL 8 authentication
 streamlit
 guizero
 # RPi.GPIO is only needed for the hardware examples, on the Raspberry Pi:  pip install RPi.GPIO
+# smbus2 is only needed for Example Hardware 09a (I2C), on the Raspberry Pi:  pip install smbus2

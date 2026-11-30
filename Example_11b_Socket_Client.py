@@ -1,6 +1,6 @@
 # Example 11b - Socket Client
 # Sends a message to the echo server of Example 11a and prints the reply.
-# Run:  python "Example 11b - Socket Client.py" [server_ip]
+# Run:  python Example_11b_Socket_Client.py [server_ip]
 # Without an argument it talks to the same machine; give the Pi's IP to talk across the network.
 #
 # Concepts: TCP client, connect, sendall/recv, encode() to turn text into bytes

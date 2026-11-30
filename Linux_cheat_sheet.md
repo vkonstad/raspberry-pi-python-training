@@ -109,7 +109,7 @@ ip a                         # all interfaces
 ping -c 4 8.8.8.8            # is the internet reachable (Ctrl+C to stop without -c)
 ```
 
-Static IP: see `static on pi.txt`.
+Static IP: see `static_on_pi.txt`.
 
 ## Hardware and system health
 

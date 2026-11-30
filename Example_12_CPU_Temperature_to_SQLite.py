@@ -2,8 +2,8 @@
 # Stores the CPU temperature of the Raspberry Pi in a local SQLite database file.
 # SQLite needs no server: the whole database is one file (temperature.db, next to this script).
 #
-# Run once, store one reading:          python3 "Example 12 - CPU Temperature to SQLite.py"
-# Keep running, one reading every 10 s: python3 "Example 12 - CPU Temperature to SQLite.py" --every 10
+# Run once, store one reading:          python3 Example_12_CPU_Temperature_to_SQLite.py
+# Keep running, one reading every 10 s: python3 Example_12_CPU_Temperature_to_SQLite.py --every 10
 # Look at the stored data:              sqlite3 temperature.db "SELECT * FROM cpu_temperature;"
 #   (sudo apt install sqlite3 for the sqlite3 command)
 #
@@ -13,7 +13,7 @@
 #   - from systemd they end up in the journal:  journalctl -u <service name> -f
 # Set LOG_LEVEL=DEBUG in the environment to see more detail.
 #
-# Used by the cron and systemd tasks of "Linux lab.md".
+# Used by the cron and systemd tasks of Linux_lab.md.
 #
 # Concepts: sqlite3 module, logging, reading a system file, command-line arguments, loop with sleep
 

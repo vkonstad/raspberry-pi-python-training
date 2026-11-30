@@ -1,6 +1,6 @@
 # Example 03 - Arguments
 # Sums the integer arguments given on the command line.
-# Run:  python "Example 03 - Arguments.py" 10 20 abc 30
+# Run:  python Example_03_Arguments.py 10 20 abc 30
 #
 # Concepts: sys.argv, for loop, slicing, try/except
 

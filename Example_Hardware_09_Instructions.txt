@@ -1,0 +1,28 @@
+Example Hardware 09a / 09b - ADS1115 to MySQL: instructions
+============================================================
+
+# 1. Start the database (Docker must be installed, see Example_10_Mariadb_Test_Setup.txt)
+#    Run it in the folder of the repository, where docker-compose.yml is.
+docker compose up -d
+docker compose ps                  # wait until it says "healthy"
+
+# 2. Enable I2C (once) and check that the ADS1115 is found
+sudo raspi-config                  # Interface Options -> I2C -> enable (reboot if asked)
+i2cdetect -y 1                     # the ADS1115 appears as 48
+
+# 3. Install the Python libraries (inside the virtual environment, see Example 01)
+pip install smbus2 pymysql
+
+# 4. Store a value every second (Ctrl+C to stop)
+python3 Example_Hardware_09a_ADS1115_to_MySQL.py
+
+# 5. Check that the values arrive (in a second terminal, while 09a is running)
+python3 Example_Hardware_09b_Read_from_MySQL.py
+
+# If the database runs on another machine (for example your PC), tell the scripts where it is
+export DB_HOST=192.168.1.50        # the IP of that machine
+
+# Useful commands
+docker compose logs mariadb        # what the database says
+docker compose down                # stop the database (the data is kept)
+docker compose down -v             # stop it and delete the data

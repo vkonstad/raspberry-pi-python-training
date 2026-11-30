@@ -50,18 +50,18 @@
 
   Copy the example to the Pi:
   ```
-  scp "Example Simple timing.py" pi@ipaddress:~/    # copy a file over SSH to the Pi's home folder
+  scp Example_07_Simple_timing.py pi@ipaddress:~/    # copy a file over SSH to the Pi's home folder
   ```
 
   Without stress:
   ```
-  python3 "Example Simple timing.py" 5000000    # run the script, sum the numbers up to 5000000
+  python3 Example_07_Simple_timing.py 5000000    # run the script, sum the numbers up to 5000000
   ```
 
   With stress:
   ```
   stress-ng --cpu 4 --timeout 60s                      # start the load (wait a few seconds, or run it in another terminal)
-  python3 "Example Simple timing.py" 5000000      # run the same script again and compare the times
+  python3 Example_07_Simple_timing.py 5000000      # run the same script again and compare the times
   ```
 
 - Compare the two times. Discover if the Pi had to throttle (`throttled=0x0` means no issue. Anything else means undervoltage or too hot that slowed it down):
@@ -82,7 +82,7 @@
   nproc >> ~/lab.log                                       # number of CPU cores
   vcgencmd measure_temp >> ~/lab.log                       # current temperature
   vcgencmd get_throttled >> ~/lab.log                      # throttling flags
-  python3 "Example Simple timing.py" 5000000 >> ~/lab.log  # the timing result, saved instead of printed
+  python3 Example_07_Simple_timing.py 5000000 >> ~/lab.log  # the timing result, saved instead of printed
   cat ~/lab.log                                            # check what was recorded
   ```
 
@@ -94,7 +94,7 @@
 
 ## Two small tasks
 
-Both tasks use `Example 12 - CPU Temperature to SQLite.py`: a script that stores the CPU temperature
+Both tasks use `Example_12_CPU_Temperature_to_SQLite.py`: a script that stores the CPU temperature
 in a local SQLite file (`temperature.db`, created next to the script). Copy it to the Pi, run it by hand
 once and check the data with `sqlite3 temperature.db "SELECT * FROM cpu_temperature;"`
 (`sudo apt install sqlite3` if the command is missing).
@@ -119,7 +119,7 @@ Finally remove your line from the crontab so it stops.
 A service is better than cron when the program must keep running and be restarted if it fails.
 Your goal: **the script records a reading every 10 seconds (use its `--every 10` option), starts at boot, and restarts itself if it crashes.**
 
-What you need to find out and write down (see `Linux cheat sheet.md`):
+What you need to find out and write down (see `Linux_cheat_sheet.md`):
 - The file you create and where it must be placed (`/etc/systemd/system/<name>.service`, edit it with `sudo`).
 - The sections and settings it needs: `[Unit]` (a description), `[Service]` (the user, the working directory, `ExecStart` with absolute paths, `Restart`) and `[Install]` (`WantedBy`).
 - The commands to make systemd read the new file, start it now and at every boot, check its state, and read its output (`systemctl`, `journalctl`).

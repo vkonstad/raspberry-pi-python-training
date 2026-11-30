@@ -1,5 +1,5 @@
 # Example Hardware 01b - GPIO with gpiozero
-# The same LED blink as "Example Hardware 01 - GPIO.py", written with the gpiozero library.
+# The same LED blink as Example_Hardware_01_GPIO.py, written with the gpiozero library.
 # Compare the two: gpiozero hides the setup (mode, direction) and the cleanup.
 # gpiozero comes with Raspberry Pi OS (otherwise: sudo apt install python3-gpiozero).
 # Stop the program with Ctrl+C.

@@ -1,9 +1,9 @@
 Some entry-level examples towards understanding python, with raspberry pi as a target.
 
-Static IP settings on raspberry pi included (`static on pi.txt`).
+Static IP settings on raspberry pi included (`static_on_pi.txt`).
 
-New to Linux? See the one-page `Linux cheat sheet.md` (SSH, files, permissions, packages, systemd, network).
-When you are ready, `Linux lab.md` is a 30 minute hands-on exercise (apt, htop, stress-ng) done entirely in the console.
+New to Linux? See the one-page `Linux_cheat_sheet.md` (SSH, files, permissions, packages, systemd, network).
+When you are ready, `Linux_lab.md` is a 30 minute hands-on exercise (apt, htop, stress-ng) done entirely in the console.
 
 ## Setup
 
@@ -19,19 +19,19 @@ pip install -r requirements.txt
 
 | # | File | Topic |
 |---|------|-------|
-| 00 | `Example 00 - Hello.py` | Python works on my machine |
-| 01 | `Example 01 - Virtual Environment.py` | venv, pip, requirements.txt |
-| 02 | `Example 02 - Basic Input.py` | input, loops, exceptions |
-| 03 | `Example 03 - Arguments.py` | command-line arguments |
-| 04 | `Example 04 - Lists and Dictionaries.py` | the core data structures |
-| 05 | `Example 05 - JSON and CSV.py` | saving and loading data |
-| 06 | `Example 06 - Simple Tables.py` | reading tables with pandas, plots |
-| 07 | `Example 07 - Simple timing.py` | functions, measuring time |
-| 08 | `Example 08 - Simple Threading.py` | threads |
-| 09 | `Example 09 - Pandas.py` | vectorized vs row-by-row processing |
-| 10 | `Example 10 - MySQL.py` | databases (needs the MariaDB container, below) |
-| 11 | `Example 11a/11b - Socket ...` | TCP client / server |
-| 12 | `Example 12 - CPU Temperature to SQLite.py` | SQLite, runs on the Pi only; used by the cron / systemd tasks of the Linux lab |
+| 00 | `Example_00_Hello.py` | Python works on my machine |
+| 01 | `Example_01_Virtual_Environment.py` | venv, pip, requirements.txt |
+| 02 | `Example_02_Basic_Input.py` | input, loops, exceptions |
+| 03 | `Example_03_Arguments.py` | command-line arguments |
+| 04 | `Example_04_Lists_and_Dictionaries.py` | the core data structures |
+| 05 | `Example_05_JSON_and_CSV.py` | saving and loading data |
+| 06 | `Example_06_Simple_Tables.py` | reading tables with pandas, plots |
+| 07 | `Example_07_Simple_timing.py` | functions, measuring time |
+| 08 | `Example_08_Simple_Threading.py` | threads |
+| 09 | `Example_09_Pandas.py` | vectorized vs row-by-row processing |
+| 10 | `Example_10_MySQL.py` | databases (needs the MariaDB container, below) |
+| 11 | `Example_11a_Socket_Server.py`, `Example_11b_Socket_Client.py` | TCP client / server |
+| 12 | `Example_12_CPU_Temperature_to_SQLite.py` | SQLite, runs on the Pi only; used by the cron / systemd tasks of the Linux lab |
 
 ## MariaDB (in Docker) for example 10 and the streamlit dashboard
 

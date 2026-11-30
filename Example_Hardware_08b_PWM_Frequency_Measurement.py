@@ -7,7 +7,7 @@
 # and connect the GND pins of the two Pis together. Stop with Ctrl+C.
 #
 # The time of every edge is taken with a Python clock. Choose which one on the command line:
-#   python3 "Example Hardware 08b - PWM Frequency Measurement.py" perf_counter_ns
+#   python3 Example_Hardware_08b_PWM_Frequency_Measurement.py perf_counter_ns
 #   (time_ns, monotonic_ns or perf_counter_ns; perf_counter_ns is the default)
 #
 # Concepts: counting edges vs timing periods, mean and standard deviation (jitter),
