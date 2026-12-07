@@ -97,4 +97,4 @@ finally:
 #  - Stop the database (docker stop mariadb) for a few seconds and start it again. What happens to the values?
 #  - The program schedules the next reading from "next_time", not with time.sleep(1). Why does it matter?
 #  - Read another input (A1, A2, A3) or another range: which bits of CONFIG change?
-#  - Draw the stored values in the streamlit dashboard of Example Dashboard 02.
+#  - Draw the stored values in the streamlit dashboard of Example Dashboard 03.

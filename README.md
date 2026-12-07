@@ -63,19 +63,27 @@ Notes:
 iotplotter.com. It works with a real feed; the steps (account, settings file, virtual environment, DHT11) are in
 `Example_Dashboard_01a_Instructions.txt`. The DHT11 reading itself has not been tried with a sensor yet.
 
-`Example_Dashboard_02_streamlit.py` is not part of the course material yet. To continue with it we need:
-- **streamlit** for Dashboard 02: it is not in the `apt` repositories of Raspberry Pi OS trixie, so it has to be installed
+`Example_Dashboard_02a_DHT11_to_MySQL.py` stores a DHT11 reading in the database, and cron starts it every minute
+(`Example_Dashboard_02a_Instructions.txt`). `Example_Dashboard_02b_Instructions.txt` shows how to start Grafana in a
+container and connect it to that database to draw the values. The container steps, cron, the Grafana connection
+and the storing in the database were tried on a Raspberry Pi 3 with a simulated sensor, not with a real DHT11.
+(The menus of the Grafana web pages were not tried, only its API.)
+
+`Example_Dashboard_03_streamlit.py` is not part of the course material yet. To continue with it we need:
+- **streamlit** for Dashboard 03: it is not in the `apt` repositories of Raspberry Pi OS trixie, so it has to be installed
   with `pip` in a virtual environment (`requirements.txt` lists it; not tried on the Pi yet).
-- **The MariaDB container running** (below) and **the data to show**: Dashboard 02 reads its own table `measurements`
+- **The MariaDB container running** (below) and **the data to show**: Dashboard 03 reads its own table `measurements`
   (filled with its "Add Measurement" button); to chart the ADS1115 values it has to read the table `AdcReading` that
   Example Hardware 09a fills.
-- A decision on what Dashboard 02 should show.
+- A decision on what Dashboard 03 should show.
 
-## MariaDB (in Docker) for examples 10 and Hardware 09, and the streamlit dashboard
+## MariaDB (in Docker) for examples 10, Hardware 09 and Dashboard 02, and the streamlit dashboard
 
 The database runs in a ready-made container, so nothing is installed on your machine except Docker
 (Docker Desktop on Windows/macOS, or `docker.io` / Docker Engine on Linux). On a Raspberry Pi,
 `Example_10_Mariadb_Test_Setup.txt` shows how to install Docker and start the database with `docker run`.
+The same `docker-compose.yml` also defines a Grafana container for Dashboard 02b: it is only started with
+`docker compose --profile grafana up -d`.
 
 Start it, from the folder of this repository:
 

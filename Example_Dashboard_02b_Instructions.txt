@@ -1,0 +1,36 @@
+Example Dashboard 02b - Grafana: instructions
+==============================================
+
+# Grafana draws graphs from a database. It runs in a container, next to the database of Example 02a
+# (the values of the DHT11 stored every minute).
+# The names of the menus can differ a little between versions of Grafana (the container uses version 13.3.2).
+
+# 1. Start the database and Grafana, in the folder of the repository.
+#    The first start downloads the image of Grafana (about 470 MB), and on a Raspberry Pi 3
+#    Grafana needs one or two minutes before it answers.
+docker compose --profile grafana up -d
+docker compose --profile grafana ps
+
+# 2. Open Grafana in a browser:  http://localhost:3000   (from another computer: http://<IP of the Pi>:3000)
+#    user: admin     password: labpass     (lab only, set in docker-compose.yml)
+
+# 3. Connect the database (once)
+#    Connections -> Data sources -> Add data source -> MySQL        (MariaDB speaks the same protocol)
+#       Host URL:   mariadb:3306
+#       Database:   EmbeddedLab
+#       User:       labuser          Password:  labpass
+#    Save & test: it must say "Database Connection OK".
+#    Why "mariadb" and not "localhost": Grafana runs in its own container, where localhost is the Grafana
+#    container itself. The containers of one compose file find each other by the name of the service.
+
+# 4. A first graph
+#    Dashboards -> New -> New dashboard -> Add visualization -> choose the data source you just created
+#    Switch the query editor to "Code", Format "Time series", and write:
+SELECT timestamp AS time, temperature, humidity FROM Dht11Reading WHERE $__timeFilter(timestamp) ORDER BY timestamp
+#    $__timeFilter(...) is a Grafana macro: it keeps only the time range chosen at the top right.
+#    Choose "Last 6 hours" and run the query. Then give the panel a title, set the unit (temperature: Celsius,
+#    humidity: Percent 0-100), set the refresh of the dashboard to 1m, and Save dashboard.
+#    The database keeps the times in UTC and Grafana shows them in the time zone of your browser.
+
+# 5. Stop
+docker compose --profile grafana down        # your dashboards are kept; "down -v" deletes everything

@@ -1,0 +1,54 @@
+Example Dashboard 02a - DHT11 to MySQL with cron: instructions
+===============================================================
+
+# 1. The database (Docker must be installed, see Example_10_Mariadb_Test_Setup.txt)
+#    In the folder of the repository:
+docker compose up -d
+docker compose ps                  # wait until it says "healthy" (about a minute on a Raspberry Pi 3)
+
+# 2. The libraries, in a virtual environment inside the folder of the repository (see Example 01).
+#    The wiring of the DHT11 is in Example_Dashboard_01a_Instructions.txt (the data wire is on GPIO4).
+python3 -m venv .venv
+source .venv/bin/activate
+pip install adafruit-circuitpython-dht gpiod pymysql
+python Example_Dashboard_02a_DHT11_to_MySQL.py       # one reading, stored in the database: try it by hand first
+deactivate
+
+# 3. Let cron run it every minute
+crontab -e                         # choose nano if asked, and add this ONE line at the end
+#    (write the path of your own folder instead of /home/pi/raspberry-pi-python-training)
+* * * * * /home/pi/raspberry-pi-python-training/.venv/bin/python /home/pi/raspberry-pi-python-training/Example_Dashboard_02a_DHT11_to_MySQL.py >> /home/pi/dht.log 2>&1
+#    The five stars mean: every minute of every hour of every day.
+#    Cron does not use your virtual environment and does not start in your folder: that is why the line has the
+#    full path of the python of the virtual environment and the full path of the script.
+#    ">> file 2>&1" appends everything the program prints, errors too, to a log file.
+crontab -l                         # shows what cron has now
+#
+#    How the virtual environment works in cron:
+#    - A virtual environment is just a folder (.venv) with its own python, a small file pyvenv.cfg and
+#      the libraries you installed with pip in lib/python3.13/site-packages.
+#    - "source .venv/bin/activate" only changes the PATH of your terminal, so that the word "python" means the
+#      python of the .venv. This is why (.venv) appears in front of your prompt. Nothing else happens.
+#    - When python starts, it looks for pyvenv.cfg next to the program that started it. If it finds it, it uses the
+#      libraries of the virtual environment. So the full path of the python of the .venv is enough, and no
+#      activation is needed.
+#    - Cron starts every job with a minimal environment: it does not read your .bashrc, it does not know what you
+#      did with "source" or "export" in a terminal, it has a short PATH and starts in your home folder. A plain
+#      "python3 script.py" in cron would use the python of the system, without the DHT11 library.
+#    - The script itself must find its files without relying on the current folder. db_config.py is found because
+#      python puts the folder of the script in the search path; a relative file name like open("data.csv")
+#      would look in your home folder (the examples use Path(__file__).resolve().parent for this reason).
+
+# 4. Check, after a minute or two
+tail -f /home/pi/dht.log           # a new line every minute (Ctrl+C to stop)
+docker exec -it embedded-lab-db mariadb -ulabuser -plabpass EmbeddedLab
+SELECT * FROM Dht11Reading ORDER BY id DESC LIMIT 5;       # type this inside the database console, "exit" leaves it
+#    The times in the table are in UTC, the log shows the local time: Grafana expects UTC (see 02b).
+#    "The DHT11 did not answer": normal now and then, that minute just has no value.
+
+# 5. Stop it
+crontab -e                         # delete the line
+
+# If the database is on another machine
+#    Cron does not see the variables you export in a terminal. Write them in the line, before the command:
+#    * * * * * DB_HOST=192.168.1.50 /home/pi/raspberry-pi-python-training/.venv/bin/python /home/pi/...

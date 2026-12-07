@@ -1,6 +1,12 @@
-# MariaDB for the database examples (Example 10 and the streamlit dashboard).
-# Start:  docker compose up -d        Stop:  docker compose down
-# The database, user and password below match the defaults of db_config.py (lab use only!).
+# The containers of the database examples (lab use only: the passwords below are for the lab).
+#
+# MariaDB (Example 10, Hardware 09, Dashboard 02a, the streamlit dashboard):
+#   Start:  docker compose up -d        Stop:  docker compose down
+# The database, user and password match the defaults of db_config.py.
+#
+# Grafana (Dashboard 02b), started only when you ask for it, together with the database:
+#   Start:  docker compose --profile grafana up -d
+#   Open:   http://localhost:3000   (user admin, password labpass), see Example_Dashboard_02b_Instructions.txt
 
 services:
   mariadb:
@@ -18,9 +24,27 @@ services:
       - mariadb-data:/var/lib/mysql     # keeps your data when the container is recreated
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 90s                 # the first start takes about a minute on a Raspberry Pi 3
       interval: 5s
       timeout: 5s
       retries: 10
 
+  grafana:
+    image: grafana/grafana:13.3.2
+    container_name: embedded-lab-grafana
+    profiles: ["grafana"]               # not started by a plain "docker compose up"
+    restart: unless-stopped
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: labpass
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana   # keeps your dashboards when the container is recreated
+
 volumes:
   mariadb-data:
+  grafana-data:
