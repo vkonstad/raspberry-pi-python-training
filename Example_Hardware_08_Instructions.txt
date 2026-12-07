@@ -1,0 +1,20 @@
+Example Hardware 08a / 08b - PWM: instructions
+===============================================
+
+# 1. Switch the hardware PWM on (once). Like I2C or SPI, but with a line in the configuration file.
+sudo nano /boot/firmware/config.txt        # add at the end:  dtoverlay=pwm,pin=18,func=2
+sudo reboot
+ls /sys/class/pwm                          # pwmchip0 must appear
+pinctrl get 18                             # the function of the pin: a5 = hardware PWM0
+# While this line is active the kernel owns GPIO18: it cannot be used as a normal output.
+# To switch it off again: remove the line and reboot.
+
+# 2. Pi A: generate the signals (software PWM on GPIO12, hardware PWM on GPIO18, both 100 Hz)
+python3 Example_Hardware_08a_PWM_Generator.py
+
+# 3. Pi B (the neighbour): measure, with a wire from GPIO12 or GPIO18 of Pi A to GPIO16 of Pi B,
+#    and the GND pins of both Pis connected. Move the wire to measure the other signal.
+python3 Example_Hardware_08b_PWM_Frequency_Measurement.py
+
+# 4. Load a Pi and watch the measurement again: first Pi A, then Pi B
+stress-ng --cpu 4 --timeout 60s            # sudo apt install stress-ng, see Linux_lab.md
