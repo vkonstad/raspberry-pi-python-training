@@ -1,0 +1,49 @@
+Example Dashboard 01 - iotplotter with a DHT11: instructions
+=============================================================
+
+# 1. An account and a feed on iotplotter.com (once)
+#    - open https://iotplotter.com/register.html
+#      fill in a public username, a password (twice) and your email address, then Sign Up
+#    - confirm your email address (the service limits an account without a confirmed address
+#      to one request per 15 seconds per API key)
+#    - log in at https://iotplotter.com/login.html and create a new feed, name it as you like.
+#      The address of a feed ends with its id:  https://iotplotter.com/user/feed/<FEED ID>
+#    - every feed has its own API key: you, the owner, find it on the page of your feed.
+#      Keep it secret: anybody with the key can write data in your feed.
+#      (if you cannot find it, see the documentation of the service: https://iotplotter.com/docs/)
+#    - the graphs are created by the data you send: you do not draw them by hand
+
+# 2. Your settings (on every computer where you run the example)
+copy iotplotter_config.example.py iotplotter_config.py          # Windows
+cp iotplotter_config.example.py iotplotter_config.py            # Linux / Raspberry Pi
+#    open iotplotter_config.py and write your feed id and the API key of that feed.
+#    This file is listed in .gitignore, so your key is never committed.
+
+# 3. A first test, on any computer: only the simulated values
+python Example_Dashboard_01_iotplotter.py
+#    "sent. 200" means it works: open your feed, the graphs Temperature, Humidity and Battery appear.
+#    "HTTP 401 Unauthorized" means a wrong feed id, or the API key of another feed.
+
+# 4. The DHT11 sensor on the Raspberry Pi
+#    Wiring: DHT11 VCC -> 3.3 V,  GND -> GND,  DATA -> GPIO4.
+#    A bare 4-pin sensor needs a pull-up resistor (about 4.7 to 10 kOhm) between DATA and VCC,
+#    a 3-pin module already has it.
+#    The libraries are not in the apt repositories of Raspberry Pi OS trixie, so use a virtual environment
+#    (see Example 01), in the folder of the repository:
+python3 -m venv .venv
+source .venv/bin/activate          # (.venv) appears in front of the prompt; "deactivate" leaves it
+pip install adafruit-circuitpython-dht gpiod
+python Example_Dashboard_01_iotplotter.py
+#    "gpiod" is the library that Blinka (used by the DHT library) needs to reach the pins. The package of apt
+#    (python3-libgpiod 2.2.1) is older than Blinka requires, and it is not visible inside a virtual environment anyway.
+
+# 5. Send continuously
+python Example_Dashboard_01_iotplotter.py --every 30       # one round every 30 seconds, Ctrl+C to stop
+
+# What to expect
+#  - DHT11_Temperature and DHT11_Humidity are whole numbers: the DHT11 has a resolution of 1 degree and 1 %.
+#  - "DHT11: no valid reading, sending only the simulated values": the DHT11 often fails to answer. This is normal,
+#    the program tries 5 times, 2 seconds apart, before it gives up for that round.
+#  - Without a sensor connected the library fails with an OverflowError: the program handles it the same way.
+#  - Try "stress-ng --cpu 4 --timeout 60s" while it runs: do the readings fail more often?
+#    (the DHT11 protocol depends on very short times, like the software PWM of Example Hardware 08)

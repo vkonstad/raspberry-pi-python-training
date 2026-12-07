@@ -11,3 +11,4 @@ streamlit
 guizero
 # RPi.GPIO is only needed for the hardware examples, on the Raspberry Pi:  pip install RPi.GPIO
 # smbus2 is only needed for Example Hardware 09a (I2C), on the Raspberry Pi:  pip install smbus2
+# the DHT11 of Example Dashboard 01 needs, on the Raspberry Pi:  pip install adafruit-circuitpython-dht gpiod

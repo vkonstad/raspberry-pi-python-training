@@ -59,15 +59,17 @@ Notes:
 
 ## Dashboards (not finished yet)
 
-`Example_Dashboard_01_iotplotter.py` and `Example_Dashboard_02_streamlit.py` are not part of the course material yet.
-To continue with them we need:
+`Example_Dashboard_01_iotplotter.py` sends simulated values and the values of a DHT11 sensor (GPIO4) to a feed of
+iotplotter.com. It works with a real feed; the steps (account, settings file, virtual environment, DHT11) are in
+`Example_Dashboard_01a_Instructions.txt`. The DHT11 reading itself has not been tried with a sensor yet.
+
+`Example_Dashboard_02_streamlit.py` is not part of the course material yet. To continue with it we need:
 - **streamlit** for Dashboard 02: it is not in the `apt` repositories of Raspberry Pi OS trixie, so it has to be installed
   with `pip` in a virtual environment (`requirements.txt` lists it; not tried on the Pi yet).
 - **The MariaDB container running** (below) and **the data to show**: Dashboard 02 reads its own table `measurements`
   (filled with its "Add Measurement" button); to chart the ADS1115 values it has to read the table `AdcReading` that
   Example Hardware 09a fills.
-- **For Dashboard 01**, an iotplotter feed and its API key (the file only has placeholders; keep the real key out of the repository).
-- A decision on which dashboard to build first and what it should show.
+- A decision on what Dashboard 02 should show.
 
 ## MariaDB (in Docker) for examples 10 and Hardware 09, and the streamlit dashboard
 
