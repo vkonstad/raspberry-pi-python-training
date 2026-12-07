@@ -1,0 +1,53 @@
+Example Hardware 11 - Serial Loopback: instructions
+====================================================
+
+# 1. The loopback wire
+#    Connect a jumper wire between the TXD pin and the RXD pin of the header (GPIO14 and GPIO15).
+pinout                                   # shows where they are
+#    What the program sends on TXD comes straight back on RXD.
+
+# 2. Switch the serial port on, and the login on it off (once)
+sudo raspi-config                        # Interface Options -> Serial Port
+#      "Would you like a login shell to be accessible over serial?"      -> No
+#      "Would you like the serial port hardware to be enabled?"          -> Yes
+sudo reboot
+#    The same without the menu (0 = yes, 1 = no):
+sudo raspi-config nonint do_serial_hw 0        # the hardware on   (enable_uart=1 in config.txt)
+sudo raspi-config nonint do_serial_cons 1      # the login off     (removes console=serial0 from cmdline.txt)
+#    Why the login must be off: otherwise the system uses the serial port for its own console (a "login:" prompt),
+#    reads the data of your test as if somebody was typing, and writes its own text on the same wire.
+
+# 3. Check
+ls -l /dev/serial0                       # a link to ttyS0 or ttyAMA0
+tr ' ' '\n' < /proc/cmdline | grep console     # no console=serial0 must be there (console=tty1 is the screen)
+systemctl is-active serial-getty@ttyS0         # must say inactive
+groups                                   # must contain dialout (the user pi has it). If not:
+sudo usermod -aG dialout $USER           # and log out and in again
+
+# 4. The library and the test
+python3 -c "import serial"               # no error = pyserial is there. If not: sudo apt install python3-serial
+#    (in a virtual environment: pip install pyserial)
+python3 Example_Hardware_11_Serial_Loopback.py loop://        # no wire needed: it tries the program itself
+python3 Example_Hardware_11_Serial_Loopback.py                # the real port, with the wire
+python3 Example_Hardware_11_Serial_Loopback.py /dev/serial0 9600
+
+# If it does not work
+#  - "NO ANSWER": no wire, or the wire is on the wrong pins, or the serial hardware is off (step 2).
+#  - "DIFFERENT": data comes back, but changed: a baud rate problem. Try a lower baud rate (see below).
+#  - "Cannot open ... Permission denied": the dialout group (step 3).
+#  - "Cannot open ... No such file": the serial hardware is off (step 2).
+#  - The WARNING about the kernel console: the login is still on the serial port (step 2).
+
+# Raspberry Pi 3: which UART is /dev/serial0?
+#  The Pi 3 has two UARTs. The better one (PL011) is used by the Bluetooth; the header gets the "mini UART"
+#  (/dev/ttyS0), whose speed depends on the clock of the processor and which is less capable (a small buffer,
+#  no parity). At 115200 baud it usually works; at higher speeds you may see errors.
+ls -l /dev/serial*                       # serial0 -> ttyS0 means the mini UART
+#  If you need the better UART on the header and do not need the Bluetooth, add at the end of
+#  /boot/firmware/config.txt:   dtoverlay=disable-bt     and reboot. /dev/serial0 then points to the PL011
+#  (ttyAMA0). (not tried on this Raspberry Pi)
+
+# Later: a microcontroller instead of the wire
+#  Remove the loopback wire. Connect TXD of the Pi to RX of the microcontroller, RXD of the Pi to TX of the
+#  microcontroller, and the GND pins together. The pins of the Pi work with 3.3 V: a 5 V microcontroller needs
+#  a level shifter (or a voltage divider on its TX line towards the Pi).

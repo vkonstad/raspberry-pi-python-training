@@ -48,6 +48,7 @@ Also: `Misc_example_01_UI.py`, a small window made with `guizero` (it needs a sc
 | 08a, 08b | `Example_Hardware_08a_PWM_Generator.py`, `Example_Hardware_08b_PWM_Frequency_Measurement.py` | software and hardware PWM, measured with two Pis; see `Example_Hardware_08_Instructions.txt` |
 | 09a, 09b | `Example_Hardware_09a_ADS1115_to_MySQL.py`, `Example_Hardware_09b_Read_from_MySQL.py` | an ADS1115 value stored in the database every second, and read back; see `Example_Hardware_09_Instructions.txt` |
 | 10 | `Example_Hardware_10_ADS1115_Threshold.py` | continuous reading of the ADS1115, moving average and a threshold with hysteresis |
+| 11 | `Example_Hardware_11_Serial_Loopback.py` | the serial port with a loopback wire (later: a microcontroller); see `Example_Hardware_11_Instructions.txt` |
 
 Notes:
 - Tested on a Raspberry Pi 3 with Raspberry Pi OS (Debian 13, Python 3.13), **without any hardware attached**, so the
