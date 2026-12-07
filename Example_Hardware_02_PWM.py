@@ -22,4 +22,5 @@ time.sleep(2)
 
 # Stop, cleanup, and exit
 pwm.stop()
+del pwm             # release the PWM object before the cleanup (otherwise an error is printed at exit)
 GPIO.cleanup()

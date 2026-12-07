@@ -53,6 +53,7 @@ class PwmOutput:
     def _stop(self):
         if self.mode == "software":
             self._software.stop()
+            self._software = None                   # release the PWM object before the pin is cleaned up
             GPIO.cleanup(PWM_GPIO)                  # give the pin back before pigpio uses it
         elif self.mode == "hardware":
             pi.hardware_PWM(PWM_GPIO, 0, 0)         # 0 Hz = stop the hardware PWM
