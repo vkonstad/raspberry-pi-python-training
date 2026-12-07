@@ -33,10 +33,47 @@ pip install -r requirements.txt
 | 11 | `Example_11a_Socket_Server.py`, `Example_11b_Socket_Client.py` | TCP client / server |
 | 12 | `Example_12_CPU_Temperature_to_SQLite.py` | SQLite, runs on the Pi only; used by the cron / systemd tasks of the Linux lab |
 
-## MariaDB (in Docker) for example 10 and the streamlit dashboard
+Also: `Misc_example_01_UI.py`, a small window made with `guizero` (it needs a screen).
+
+## Hardware examples (Raspberry Pi only)
+
+| # | File | Topic |
+|---|------|-------|
+| 00 | `Example_Hardware_00_GPIO_from_terminal.txt` | handling the pins from the terminal (`pinout`, `pinctrl`) |
+| 01, 01b | `Example_Hardware_01_GPIO.py`, `Example_Hardware_01b_GPIO_gpiozero.py` | blinking an LED with `RPi.GPIO` and with `gpiozero` |
+| 02 | `Example_Hardware_02_PWM.py` | software PWM on an LED |
+| 03 | `Example_Hardware_03_Input.py` | reading a button by polling |
+| 04, 05, 06 | `Example_Hardware_04_Input_callback.py`, `Example_Hardware_05_Input_callback_2.py`, `Example_Hardware_06_Input_callback_3.py` | callbacks: the LED follows the button, toggle, and a callback that sends events to the main program through a queue |
+| 07 | `Example_Hardware_07_Input_and_Output_Threads.py` | a button, a blinking LED and a fading LED (PWM) in three threads |
+| 08a, 08b | `Example_Hardware_08a_PWM_Generator.py`, `Example_Hardware_08b_PWM_Frequency_Measurement.py` | software and hardware PWM, measured with two Pis; see `Example_Hardware_08_Instructions.txt` |
+| 09a, 09b | `Example_Hardware_09a_ADS1115_to_MySQL.py`, `Example_Hardware_09b_Read_from_MySQL.py` | an ADS1115 value stored in the database every second, and read back; see `Example_Hardware_09_Instructions.txt` |
+| 10 | `Example_Hardware_10_ADS1115_Threshold.py` | continuous reading of the ADS1115, moving average and a threshold with hysteresis |
+
+Notes:
+- Tested on a Raspberry Pi 3 with Raspberry Pi OS (Debian 13, Python 3.13), **without any hardware attached**, so the
+  Python side is checked but not the signals or the ADS1115. On this system `RPi.GPIO` is the `rpi-lgpio` replacement.
+- If a library is missing, try `sudo apt install python3-<name>` (for example `python3-guizero`).
+- 09 and 10 need I2C: `sudo raspi-config` -> Interface Options -> I2C. 09 also needs the MariaDB container (below).
+- The hardware PWM of 08a comes from the kernel and must be switched on once with a line in `config.txt`; the
+  `pigpio` daemon is not available on Raspberry Pi OS trixie. The steps are in `Example_Hardware_08_Instructions.txt`.
+
+## Dashboards (not finished yet)
+
+`Example_Dashboard_01_iotplotter.py` and `Example_Dashboard_02_streamlit.py` are not part of the course material yet.
+To continue with them we need:
+- **streamlit** for Dashboard 02: it is not in the `apt` repositories of Raspberry Pi OS trixie, so it has to be installed
+  with `pip` in a virtual environment (`requirements.txt` lists it; not tried on the Pi yet).
+- **The MariaDB container running** (below) and **the data to show**: Dashboard 02 reads its own table `measurements`
+  (filled with its "Add Measurement" button); to chart the ADS1115 values it has to read the table `AdcReading` that
+  Example Hardware 09a fills.
+- **For Dashboard 01**, an iotplotter feed and its API key (the file only has placeholders; keep the real key out of the repository).
+- A decision on which dashboard to build first and what it should show.
+
+## MariaDB (in Docker) for examples 10 and Hardware 09, and the streamlit dashboard
 
 The database runs in a ready-made container, so nothing is installed on your machine except Docker
-(Docker Desktop on Windows/macOS, or `docker.io` / Docker Engine on Linux).
+(Docker Desktop on Windows/macOS, or `docker.io` / Docker Engine on Linux). On a Raspberry Pi,
+`Example_10_Mariadb_Test_Setup.txt` shows how to install Docker and start the database with `docker run`.
 
 Start it, from the folder of this repository:
 
