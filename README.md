@@ -70,13 +70,26 @@ container and connect it to that database to draw the values. The container step
 and the storing in the database were tried on a Raspberry Pi 3 with a simulated sensor, not with a real DHT11.
 (The menus of the Grafana web pages were not tried, only its API.)
 
-`Example_Dashboard_03_streamlit.py` is not part of the course material yet. To continue with it we need:
-- **streamlit** for Dashboard 03: it is not in the `apt` repositories of Raspberry Pi OS trixie, so it has to be installed
-  with `pip` in a virtual environment (`requirements.txt` lists it; not tried on the Pi yet).
-- **The MariaDB container running** (below) and **the data to show**: Dashboard 03 reads its own table `measurements`
-  (filled with its "Add Measurement" button); to chart the ADS1115 values it has to read the table `AdcReading` that
-  Example Hardware 09a fills.
-- A decision on what Dashboard 03 should show.
+`Example_Dashboard_03_streamlit.py` is a web page made with streamlit. It only reads the database and draws the values
+that other examples stored: the DHT11 (table `Dht11Reading`, Dashboard 02a) or the ADS1115 (table `AdcReading`,
+Hardware 09a), with a choice of source and time range and a page that refreshes itself. It needs:
+- **streamlit**, installed with `pip` in a virtual environment (`requirements.txt` lists it; it is not in the `apt`
+  repositories of Raspberry Pi OS trixie). Do not use `/tmp` for the virtual environment on a Raspberry Pi: it is in RAM
+  and streamlit with its libraries is too big for it.
+- **The MariaDB container running** (below) and some data in at least one of the two tables.
+- Start it with `streamlit run Example_Dashboard_03_streamlit.py` and open `http://localhost:8501`
+  (from another computer: `http://<IP of the Pi>:8501`).
+
+It was tried on a Raspberry Pi 3 (streamlit 1.68) with the container and simulated rows, through streamlit's own test
+tool, and the server answered; the page was not looked at in a browser.
+
+`Example_Dashboard_04_streamlit_PWM.py` goes the other way: the page controls the system. Two sliders set the frequency
+and the duty cycle of a PWM signal on GPIO12 (an LED with a resistor), a switch turns the output on and off, and the page
+draws the square wave that should be produced (calculated, not measured). Without `RPi.GPIO` it runs in simulation mode,
+so it can be tried on a PC. On the Pi use a virtual environment that can see the `RPi.GPIO` of the system:
+`python3 -m venv --system-site-packages .venv`, then `pip install -r requirements.txt` and
+`streamlit run Example_Dashboard_04_streamlit_PWM.py`. It was tried on the Raspberry Pi 3: the pin was sampled with
+`pinctrl` (25 % and 73 % high for 25 % and 75 % duty at 4 Hz); no LED, wire or oscilloscope was used.
 
 ## MariaDB (in Docker) for examples 10, Hardware 09 and Dashboard 02, and the streamlit dashboard
 
