@@ -8,7 +8,8 @@
 # Run:  python3 Example_Hardware_11_Serial_Loopback.py [port] [baud]
 #       port: /dev/serial0 by default; "loop://" is a loopback inside pyserial (no wire needed, to try the program)
 #       baud: 115200 by default
-# Later the wire is replaced by a microcontroller: the same program then talks to it.
+# The wire can be replaced by a microcontroller that sends every byte back (Example_Hardware_11_Serial_Loopback.c,
+# ATmega2560): the same program then talks to it.
 #
 # Concepts: the serial port (UART), 8N1, pyserial, timeouts, comparing sent and received data,
 #           the kernel console on the serial port, groups and permissions (dialout)
@@ -65,6 +66,8 @@ except serial.SerialException as e:
     sys.exit(1)
 
 print(f"Serial port {PORT} at {BAUD} baud, 8N1")
+if "ttyACM" in PORT or "ttyUSB" in PORT:                 # an Arduino restarts when the port is opened: let it start
+    time.sleep(2)
 ser.reset_input_buffer()                                # forget whatever was waiting in the port
 
 good = 0

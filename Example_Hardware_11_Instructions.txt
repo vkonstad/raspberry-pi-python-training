@@ -47,7 +47,16 @@ ls -l /dev/serial*                       # serial0 -> ttyS0 means the mini UART
 #  /boot/firmware/config.txt:   dtoverlay=disable-bt     and reboot. /dev/serial0 then points to the PL011
 #  (ttyAMA0). (not tried on this Raspberry Pi)
 
-# Later: a microcontroller instead of the wire
-#  Remove the loopback wire. Connect TXD of the Pi to RX of the microcontroller, RXD of the Pi to TX of the
-#  microcontroller, and the GND pins together. The pins of the Pi work with 3.3 V: a 5 V microcontroller needs
-#  a level shifter (or a voltage divider on its TX line towards the Pi).
+# A microcontroller instead of the wire (ATmega2560 / Arduino Mega 2560)
+#  Example_Hardware_11_Serial_Loopback.c sends every byte it receives straight back. Load it into the board (the build
+#  and avrdude lines are at the top of the file), remove the loopback wire and connect:
+#    TXD of the Pi -> RX0 (pin 0) of the Mega           directly
+#    TX0 (pin 1) of the Mega -> RXD of the Pi           through a voltage divider (1 kOhm in series, 2 kOhm to GND)
+#    GND to GND                                         (the Pi pins work with 3.3 V and are not 5 V tolerant)
+#  Then the same Python program tests the microcontroller. The LED (pin 13) changes state for every message:
+python3 Example_Hardware_11_Serial_Loopback.py /dev/serial0 115200
+#  With the USB cable of the Arduino there is no wiring at all (do not use the pins 0 and 1 at the same time):
+python3 Example_Hardware_11_Serial_Loopback.py /dev/ttyACM0 115200
+#  Errors at 115200 baud: the Mega divides its clock to make the speed (2 % error) and the mini UART of the Pi 3 is not
+#  exact either. Lower BAUD in the .c file and the baud argument of the Python program to 9600 and compare.
+#  The same wiring is used by Example Hardware 12 (a square wave controlled from the Pi).
