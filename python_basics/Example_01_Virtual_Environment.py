@@ -6,7 +6,7 @@
 #   python -m venv .venv
 #   .venv\Scripts\activate               (Windows)
 #   source .venv/bin/activate            (Linux / Raspberry Pi)
-# Install the packages of this project, and leave the venv when done:
+# Install the packages of this folder (requirements.txt is next to this file), and leave the venv when done:
 #   pip install -r requirements.txt
 #   deactivate
 #
@@ -31,7 +31,7 @@ else:
 
 print()
 print("Packages needed by the examples:")
-for package in ["pandas", "numpy", "matplotlib", "pymysql", "streamlit", "guizero"]:
+for package in ["pandas", "numpy", "matplotlib", "guizero"]:
     try:
         print(f"  {package:<12} {metadata.version(package)}")
     except metadata.PackageNotFoundError:

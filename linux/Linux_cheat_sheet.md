@@ -56,7 +56,7 @@ sudo chown pi:pi file
 sudo apt update                  # refresh the package list
 sudo apt upgrade                 # install updates
 sudo apt install package         # install        sudo apt remove package
-python3 -m venv .venv            # per-project environment (see Example 01)
+python3 -m venv .venv            # per-project environment (see `python_basics/Example_01_Virtual_Environment.py`)
 source .venv/bin/activate        # enter it       deactivate  to leave
 pip install -r requirements.txt
 sudo raspi-config                # SSH, I2C, SPI, locale, timezone, ...

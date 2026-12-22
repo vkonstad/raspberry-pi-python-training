@@ -1,3 +1,5 @@
+The scripts of this lab (`Example_07_Simple_timing.py`, `Example_12_CPU_Temperature_to_SQLite.py`) are in this folder, `linux`: open the terminal of your PC here, so that the `scp` commands below find them.
+
 - We will need multiple terminal windows.
 
 - Find out useful info:

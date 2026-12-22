@@ -1,0 +1,6 @@
+# The packages of Example 10. Install them inside a virtual environment:
+#   python -m venv .venv
+#   .venv\Scripts\activate        (Windows)   |   source .venv/bin/activate   (Linux / Raspberry Pi)
+#   pip install -r requirements.txt
+pymysql
+cryptography     # needed by pymysql for MySQL 8 authentication

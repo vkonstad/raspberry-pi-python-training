@@ -6,7 +6,10 @@
 #
 # Grafana (Dashboard 02b), started only when you ask for it, together with the database:
 #   Start:  docker compose --profile grafana up -d
-#   Open:   http://localhost:3000   (user admin, password labpass), see Example_Dashboard_02b_Instructions.txt
+#   Open:   http://localhost:3000   (user admin, password labpass), see dashboards/Example_Dashboard_02b_Instructions.txt
+
+# The name of the project: it names the network and the volumes (embedded-lab_mariadb-data, ...).
+name: embedded-lab
 
 services:
   mariadb:

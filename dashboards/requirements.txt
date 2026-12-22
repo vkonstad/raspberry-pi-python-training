@@ -1,0 +1,10 @@
+# The packages of the dashboard examples. Install them inside a virtual environment:
+#   python3 -m venv --system-site-packages .venv       (Dashboard 04 needs the RPi.GPIO of the system: apt python3-rpi-lgpio)
+#   source .venv/bin/activate
+#   pip install -r requirements.txt
+pymysql
+cryptography     # needed by pymysql for MySQL 8 authentication
+pandas
+streamlit        # Dashboards 03 and 04
+# The DHT11 of Dashboards 01 and 02a, on the Raspberry Pi only:
+#   pip install adafruit-circuitpython-dht gpiod

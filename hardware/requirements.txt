@@ -1,0 +1,11 @@
+# The packages of the hardware examples, on the Raspberry Pi. Install them inside a virtual environment that can see
+# the packages of the system (RPi.GPIO / gpiozero come from apt: python3-rpi-lgpio, python3-gpiozero):
+#   python3 -m venv --system-site-packages .venv
+#   source .venv/bin/activate
+#   pip install -r requirements.txt
+pymysql          # Hardware 09a, 09b (the database)
+cryptography     # needed by pymysql for MySQL 8 authentication
+smbus2           # Hardware 09a, 10 (I2C, the ADS1115)
+pyserial         # Hardware 11, 12 (the serial port)
+# RPi.GPIO is not listed: on Raspberry Pi OS it is the package python3-rpi-lgpio of apt, found through
+# --system-site-packages.

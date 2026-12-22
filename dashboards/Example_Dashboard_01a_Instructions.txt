@@ -29,7 +29,7 @@ python Example_Dashboard_01_iotplotter.py
 #    A bare 4-pin sensor needs a pull-up resistor (about 4.7 to 10 kOhm) between DATA and VCC,
 #    a 3-pin module already has it.
 #    The libraries are not in the apt repositories of Raspberry Pi OS trixie, so use a virtual environment
-#    (see Example 01), in the folder of the repository:
+#    (see Example 01), in this folder (dashboards):
 python3 -m venv .venv
 source .venv/bin/activate          # (.venv) appears in front of the prompt; "deactivate" leaves it
 pip install adafruit-circuitpython-dht gpiod

@@ -10,7 +10,7 @@
 #   sudo raspi-config  ->  Interface Options  ->  I2C  ->  enable
 #   i2cdetect -y 1                   (the ADS1115 appears as 48)
 #   pip install smbus2 pymysql       (inside the venv, see Example 01)
-#   the MariaDB container must be running, see the README
+#   the MariaDB container must be running, see ../docker/README.md
 #
 # Concepts: I2C registers, raw value to volts, once-per-second timing without drift,
 #           inserting into a database (Example 10), logging (Example 12), error handling
@@ -94,7 +94,7 @@ finally:
 
 # Things to try:
 #  - Turn the potentiometer and watch the volts. Compare with a multimeter.
-#  - Stop the database (docker stop mariadb) for a few seconds and start it again. What happens to the values?
+#  - Stop the database (docker compose stop mariadb, in the folder docker) for a few seconds and start it again. What happens to the values?
 #  - The program schedules the next reading from "next_time", not with time.sleep(1). Why does it matter?
 #  - Read another input (A1, A2, A3) or another range: which bits of CONFIG change?
 #  - Draw the stored values in the streamlit dashboard of Example Dashboard 03.

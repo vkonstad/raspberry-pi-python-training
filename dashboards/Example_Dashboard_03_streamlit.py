@@ -2,7 +2,7 @@
 # Shows the values that the other examples store in the database:
 #   - the DHT11 (temperature, humidity)  <- Example_Dashboard_02a_DHT11_to_MySQL.py, table Dht11Reading
 #   - the ADS1115 (volts)                <- Example_Hardware_09a_ADS1115_to_MySQL.py, table AdcReading
-# The page reads the database only; it does not measure anything. Start (database running, see the README):
+# The page reads the database only; it does not measure anything. Start (database running, see ../docker/README.md):
 #   streamlit run Example_Dashboard_03_streamlit.py
 # and open http://localhost:8501  (from another computer: http://<IP of the Pi>:8501)
 #
@@ -62,7 +62,7 @@ def show():
         data = fetch(source, RANGES[range_name])
     except pymysql.MySQLError as error:
         st.error(f"Database error: {error}")
-        st.info("Is the database running?  docker compose up -d   (see the README)")
+        st.info("Is the database running?  docker compose up -d in the folder docker (see ../docker/README.md)")
         return
     if data.empty:
         st.warning(f"No values in table {source['table']} for this time range.")

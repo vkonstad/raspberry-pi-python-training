@@ -19,7 +19,8 @@ sudo docker logs mariadb
 # 4. Install the Python MySQL driver
 sudo apt install python3-pymysql
 
-# 5. Run the script (db_config.py must be in the same folder)
+# 5. Run the script, in the folder database (db_config.py is there)
+cd ../database
 python3 Example_10_MySQL.py
 
 # Useful commands

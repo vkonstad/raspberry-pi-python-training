@@ -1,12 +1,13 @@
 Example Dashboard 02a - DHT11 to MySQL with cron: instructions
 ===============================================================
 
-# 1. The database (Docker must be installed, see Example_10_Mariadb_Test_Setup.txt)
-#    In the folder of the repository:
+# 1. The database (Docker must be installed, see ../docker/README.md). The containers are in the folder docker:
+cd ../docker
 docker compose up -d
 docker compose ps                  # wait until it says "healthy" (about a minute on a Raspberry Pi 3)
+cd ../dashboards
 
-# 2. The libraries, in a virtual environment inside the folder of the repository (see Example 01).
+# 2. The libraries, in a virtual environment inside this folder, dashboards (see Example 01).
 #    The wiring of the DHT11 is in Example_Dashboard_01a_Instructions.txt (the data wire is on GPIO4).
 python3 -m venv .venv
 source .venv/bin/activate
@@ -16,8 +17,8 @@ deactivate
 
 # 3. Let cron run it every minute
 crontab -e                         # choose nano if asked, and add this ONE line at the end
-#    (write the path of your own folder instead of /home/pi/raspberry-pi-python-training)
-* * * * * /home/pi/raspberry-pi-python-training/.venv/bin/python /home/pi/raspberry-pi-python-training/Example_Dashboard_02a_DHT11_to_MySQL.py >> /home/pi/dht.log 2>&1
+#    (write the path of your own folder instead of /home/pi/raspberry-pi-python-training/dashboards)
+* * * * * /home/pi/raspberry-pi-python-training/dashboards/.venv/bin/python /home/pi/raspberry-pi-python-training/dashboards/Example_Dashboard_02a_DHT11_to_MySQL.py >> /home/pi/dht.log 2>&1
 #    The five stars mean: every minute of every hour of every day.
 #    Cron does not use your virtual environment and does not start in your folder: that is why the line has the
 #    full path of the python of the virtual environment and the full path of the script.
@@ -51,4 +52,4 @@ crontab -e                         # delete the line
 
 # If the database is on another machine
 #    Cron does not see the variables you export in a terminal. Write them in the line, before the command:
-#    * * * * * DB_HOST=192.168.1.50 /home/pi/raspberry-pi-python-training/.venv/bin/python /home/pi/...
+#    * * * * * DB_HOST=192.168.1.50 /home/pi/raspberry-pi-python-training/dashboards/.venv/bin/python /home/pi/...

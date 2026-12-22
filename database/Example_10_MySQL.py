@@ -1,6 +1,6 @@
 # Example 10 - MySQL
 # Inserts one random "sensor" reading into a table of a local MySQL database.
-# Start the MariaDB container first: docker compose up -d (see README). Connection settings: db_config.py
+# Start the MariaDB container first: docker compose up -d in the folder docker (see database/README.md). Connection settings: db_config.py
 #
 # Concepts: database connection, SQL, parameterized queries, commit/rollback, error handling
 

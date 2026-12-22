@@ -2,7 +2,7 @@
 # Reads the DHT11 (data wire on GPIO4) ONCE and stores the temperature and the humidity in the MySQL / MariaDB
 # database, then the program ends. It is made to be started every minute by cron:
 # see Example_Dashboard_02a_Instructions.txt (database, virtual environment, crontab).
-# Connection settings: db_config.py (the MariaDB container of the README)
+# Connection settings: db_config.py (the MariaDB container, see ../docker/README.md)
 #
 # Concepts: a cron job (a program that does one thing and ends), sensor retries, inserting into a database
 #           (Example 10), logging (Example 12), UTC time stamps

@@ -17,4 +17,4 @@ python3 Example_Hardware_08a_PWM_Generator.py
 python3 Example_Hardware_08b_PWM_Frequency_Measurement.py
 
 # 4. Load a Pi and watch the measurement again: first Pi A, then Pi B
-stress-ng --cpu 4 --timeout 60s            # sudo apt install stress-ng, see Linux_lab.md
+stress-ng --cpu 4 --timeout 60s            # sudo apt install stress-ng, see ../linux/Linux_lab.md
